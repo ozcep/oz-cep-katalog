@@ -91,7 +91,7 @@
       display: block;
     }
     .body { padding: 12px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
-    .brand {
+    .cat {
       font-size: 0.75rem;
       color: var(--accent);
       text-transform: uppercase;
@@ -147,10 +147,20 @@
 
   <script>
     const PRODUCTS = [
-      { id: 1, brand: "Mopal", cat: "Kılıf", name: "Mopal Darbe Korumalı Kılıf", note: "Mat Siyah • Stokta", img: "images/mopal-01.jpg" },
-      { id: 2, brand: "Mopal", cat: "Kılıf", name: "Mopal Kamera Korumalı Kılıf", note: "Gece Mavisi • Stokta", img: "images/mopal-02.jpg" },
-      { id: 3, brand: "Soffany", cat: "Şarj Başlık", name: "Soffany Hızlı Şarj Adaptörü", note: "USB-C • Vitrin", img: "images/soffany-01.jpg" },
-      { id: 4, brand: "Soffany", cat: "Şarj Kablosu", name: "Soffany Örgülü Şarj Kablosu", note: "1m / 2m • Vitrin", img: "images/soffany-02.jpg" }
+      {
+        id: 1,
+        cat: "Kılıf",
+        name: "iPhone 15 Pro Max Kılıf — Kamera Detay",
+        note: "Bordo / Mat • Stokta",
+        img: "images/iphone-15-pro-max-kilif-01.jpg"
+      },
+      {
+        id: 2,
+        cat: "Kılıf",
+        name: "iPhone 15 Pro Max Kılıf — Arka Görünüm",
+        note: "Bordo / Mat • Stokta",
+        img: "images/iphone-15-pro-max-kilif-02.jpg"
+      }
     ];
 
     const grid = document.getElementById("grid");
@@ -163,7 +173,7 @@
       const q = search.value.trim().toLowerCase();
       const list = PRODUCTS.filter(p => {
         const catOk = activeCat === "all" || p.cat === activeCat;
-        const textOk = !q || `${p.brand} ${p.cat} ${p.name} ${p.note}`.toLowerCase().includes(q);
+        const textOk = !q || `${p.cat} ${p.name} ${p.note}`.toLowerCase().includes(q);
         return catOk && textOk;
       });
 
@@ -171,10 +181,10 @@
       grid.innerHTML = list.map(p => `
         <article class="card">
           <div class="thumb">
-            <img src="${p.img}" alt="${p.name}" onerror="this.remove(); this.parentElement.textContent='${p.brand} Görseli';" />
+            <img src="${p.img}" alt="${p.name}" onerror="this.remove(); this.parentElement.textContent='${p.cat} Görseli';" />
           </div>
           <div class="body">
-            <span class="brand">${p.brand} • ${p.cat}</span>
+            <span class="cat">${p.cat}</span>
             <div class="title">${p.name}</div>
             <div class="meta">${p.note}</div>
           </div>
