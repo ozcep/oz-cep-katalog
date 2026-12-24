@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0d1117" />
+  <title>Öz Cep — Ürün Kataloğu</title>
+  <link rel="manifest" href="manifest.json" />
+  <style>
+    :root {
+      --bg: #0d1117;
+      --card: #161b22;
+      --line: #30363d;
+      --text: #e6edf3;
+      --muted: #8b949e;
+      --accent: #2f81f7;
+      --ok: #238636;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      padding: 16px;
+      line-height: 1.45;
+    }
+    header {
+      max-width: 960px;
+      margin: 0 auto 16px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      border-bottom: 1px solid var(--line);
+      padding-bottom: 14px;
+    }
+    h1 { font-size: 1.35rem; }
+    .sub { color: var(--muted); font-size: 0.9rem; }
+    .controls {
+      max-width: 960px;
+      margin: 0 auto 16px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    input, button {
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 9px 12px;
+      font-size: 0.92rem;
+    }
+    input { flex: 1 1 210px; }
+    button { cursor: pointer; }
+    button.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+    .grid {
+      max-width: 960px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+      gap: 12px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .thumb {
+      height: 140px;
+      background: #0b0f14;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--muted);
+      font-size: 0.85rem;
+      position: relative;
+    }
+    .thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .body { padding: 12px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
+    .brand {
+      font-size: 0.75rem;
+      color: #79c0ff;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .title { font-weight: 600; font-size: 0.98rem; }
+    .meta { color: var(--muted); font-size: 0.84rem; margin-top: auto; }
+    .install-bar {
+      max-width: 960px;
+      margin: 18px auto 0;
+      padding: 12px 14px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: var(--card);
+      display: none;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+    .install-btn {
+      background: var(--ok);
+      border-color: var(--ok);
+      color: #fff;
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div>
+      <h1>Öz Cep Ürün Kataloğu</h1>
+      <p class="sub">Mopal kılıf ve Soffany aksesuar vitrini</p>
+    </div>
+    <span class="sub" id="count">0 ürün</span>
+  </header>
+
+  <section class="controls">
+    <input id="search" type="search" placeholder="Model, renk veya ürün ara..." />
+    <button class="active" data-brand="all">Tümü</button>
+    <button data-brand="Mopal">Mopal</button>
+    <button data-brand="Soffany">Soffany</button>
+  </section>
+
+  <main class="grid" id="grid"></main>
+
+  <div class="install-bar" id="installBar">
+    <span class="sub">Kataloğu ana ekrana uygulama olarak ekle</span>
+    <button class="install-btn" id="installBtn">Yükle</button>
+  </div>
+
+  <script>
+    const PRODUCTS = [
+      { id: 1, brand: "Mopal", name: "Mopal Darbe Korumalı Kılıf", note: "Mat Siyah • Stokta", img: "images/mopal-01.jpg" },
+      { id: 2, brand: "Mopal", name: "Mopal Kamera Korumalı Kılıf", note: "Gece Mavisi • Stokta", img: "images/mopal-02.jpg" },
+      { id: 3, brand: "Soffany", name: "Soffany Hızlı Şarj Adaptörü", note: "USB-C • Vitrin", img: "images/soffany-01.jpg" },
+      { id: 4, brand: "Soffany", name: "Soffany Örgülü Şarj Kablosu", note: "1m / 2m • Vitrin", img: "images/soffany-02.jpg" }
+    ];
+
+    const grid = document.getElementById("grid");
+    const count = document.getElementById("count");
+    const search = document.getElementById("search");
+    const buttons = [...document.querySelectorAll("button[data-brand]")];
+    let activeBrand = "all";
+
+    function render() {
+      const q = search.value.trim().toLowerCase();
+      const list = PRODUCTS.filter(p => {
+        const brandOk = activeBrand === "all" || p.brand === activeBrand;
+        const textOk = !q || `${p.brand} ${p.name} ${p.note}`.toLowerCase().includes(q);
+        return brandOk && textOk;
+      });
+
+      count.textContent = `${list.length} ürün`;
+      grid.innerHTML = list.map(p => `
+        <article class="card">
+          <div class="thumb">
+            <img src="${p.img}" alt="${p.name}" onerror="this.remove(); this.parentElement.textContent='${p.brand} Görseli';" />
+          </div>
+          <div class="body">
+            <span class="brand">${p.brand}</span>
+            <div class="title">${p.name}</div>
+            <div class="meta">${p.note}</div>
+          </div>
+        </article>
+      `).join("");
+    }
+
+    buttons.forEach(btn => {
+      btn.addEventListener("click", () => {
+        activeBrand = btn.dataset.brand;
+        buttons.forEach(b => b.classList.toggle("active", b === btn));
+        render();
+      });
+    });
+    search.addEventListener("input", render);
+    render();
+
+    let deferredPrompt = null;
+    const installBar = document.getElementById("installBar");
+    const installBtn = document.getElementById("installBtn");
+
+    window.addEventListener("beforeinstallprompt", (e) => {
+      e.preventDefault();
+      deferredPrompt = e;
+      installBar.style.display = "flex";
+    });
+
+    installBtn.addEventListener("click", async () => {
+      if (!deferredPrompt) return;
+      deferredPrompt.prompt();
+      await deferredPrompt.userChoice;
+      deferredPrompt = null;
+      installBar.style.display = "none";
+    });
+
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./sw.js").catch(() => {});
+      });
+    }
+  </script>
+</body>
+</html>
