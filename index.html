@@ -53,7 +53,7 @@
       font-size: 0.92rem;
     }
     input { flex: 1 1 210px; }
-    button { cursor: pointer; }
+    button { cursor: pointer; white-space: nowrap; }
     button.active {
       background: var(--accent);
       border-color: var(--accent);
@@ -131,9 +131,11 @@
 
   <section class="controls">
     <input id="search" type="search" placeholder="Model, renk veya ürün ara..." />
-    <button class="active" data-brand="all">Tümü</button>
-    <button data-brand="Mopal">Mopal</button>
-    <button data-brand="Soffany">Soffany</button>
+    <button class="active" data-cat="all">Tümü</button>
+    <button data-cat="Kılıf">Kılıf</button>
+    <button data-cat="Ekran Koruyucu">Ekran Koruyucu</button>
+    <button data-cat="Şarj Başlık">Şarj Başlık</button>
+    <button data-cat="Şarj Kablosu">Şarj Kablosu</button>
   </section>
 
   <main class="grid" id="grid"></main>
@@ -145,24 +147,24 @@
 
   <script>
     const PRODUCTS = [
-      { id: 1, brand: "Mopal", name: "Mopal Darbe Korumalı Kılıf", note: "Mat Siyah • Stokta", img: "images/mopal-01.jpg" },
-      { id: 2, brand: "Mopal", name: "Mopal Kamera Korumalı Kılıf", note: "Gece Mavisi • Stokta", img: "images/mopal-02.jpg" },
-      { id: 3, brand: "Soffany", name: "Soffany Hızlı Şarj Adaptörü", note: "USB-C • Vitrin", img: "images/soffany-01.jpg" },
-      { id: 4, brand: "Soffany", name: "Soffany Örgülü Şarj Kablosu", note: "1m / 2m • Vitrin", img: "images/soffany-02.jpg" }
+      { id: 1, brand: "Mopal", cat: "Kılıf", name: "Mopal Darbe Korumalı Kılıf", note: "Mat Siyah • Stokta", img: "images/mopal-01.jpg" },
+      { id: 2, brand: "Mopal", cat: "Kılıf", name: "Mopal Kamera Korumalı Kılıf", note: "Gece Mavisi • Stokta", img: "images/mopal-02.jpg" },
+      { id: 3, brand: "Soffany", cat: "Şarj Başlık", name: "Soffany Hızlı Şarj Adaptörü", note: "USB-C • Vitrin", img: "images/soffany-01.jpg" },
+      { id: 4, brand: "Soffany", cat: "Şarj Kablosu", name: "Soffany Örgülü Şarj Kablosu", note: "1m / 2m • Vitrin", img: "images/soffany-02.jpg" }
     ];
 
     const grid = document.getElementById("grid");
     const count = document.getElementById("count");
     const search = document.getElementById("search");
-    const buttons = [...document.querySelectorAll("button[data-brand]")];
-    let activeBrand = "all";
+    const buttons = [...document.querySelectorAll("button[data-cat]")];
+    let activeCat = "all";
 
     function render() {
       const q = search.value.trim().toLowerCase();
       const list = PRODUCTS.filter(p => {
-        const brandOk = activeBrand === "all" || p.brand === activeBrand;
-        const textOk = !q || `${p.brand} ${p.name} ${p.note}`.toLowerCase().includes(q);
-        return brandOk && textOk;
+        const catOk = activeCat === "all" || p.cat === activeCat;
+        const textOk = !q || `${p.brand} ${p.cat} ${p.name} ${p.note}`.toLowerCase().includes(q);
+        return catOk && textOk;
       });
 
       count.textContent = `${list.length} ürün`;
@@ -172,7 +174,7 @@
             <img src="${p.img}" alt="${p.name}" onerror="this.remove(); this.parentElement.textContent='${p.brand} Görseli';" />
           </div>
           <div class="body">
-            <span class="brand">${p.brand}</span>
+            <span class="brand">${p.brand} • ${p.cat}</span>
             <div class="title">${p.name}</div>
             <div class="meta">${p.note}</div>
           </div>
@@ -182,7 +184,7 @@
 
     buttons.forEach(btn => {
       btn.addEventListener("click", () => {
-        activeBrand = btn.dataset.brand;
+        activeCat = btn.dataset.cat;
         buttons.forEach(b => b.classList.toggle("active", b === btn));
         render();
       });
