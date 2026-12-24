@@ -3,18 +3,18 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#0d1117" />
+  <meta name="theme-color" content="#ffffff" />
   <title>Öz Cep — Ürün Kataloğu</title>
   <link rel="manifest" href="manifest.json" />
   <style>
     :root {
-      --bg: #0d1117;
-      --card: #161b22;
-      --line: #30363d;
-      --text: #e6edf3;
-      --muted: #8b949e;
-      --accent: #2f81f7;
-      --ok: #238636;
+      --bg: #ffffff;
+      --card: #f6f8fa;
+      --line: #d0d7de;
+      --text: #1f2328;
+      --muted: #57606a;
+      --accent: #0969da;
+      --ok: #1a7f37;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
@@ -57,7 +57,7 @@
     button.active {
       background: var(--accent);
       border-color: var(--accent);
-      color: #fff;
+      color: #ffffff;
     }
     .grid {
       max-width: 960px;
@@ -76,7 +76,7 @@
     }
     .thumb {
       height: 140px;
-      background: #0b0f14;
+      background: #f0f3f6;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -93,9 +93,10 @@
     .body { padding: 12px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
     .brand {
       font-size: 0.75rem;
-      color: #79c0ff;
+      color: var(--accent);
       text-transform: uppercase;
       letter-spacing: 0.04em;
+      font-weight: 600;
     }
     .title { font-weight: 600; font-size: 0.98rem; }
     .meta { color: var(--muted); font-size: 0.84rem; margin-top: auto; }
@@ -114,7 +115,7 @@
     .install-btn {
       background: var(--ok);
       border-color: var(--ok);
-      color: #fff;
+      color: #ffffff;
       font-weight: 600;
     }
   </style>
